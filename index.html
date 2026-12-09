@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bio • Marvel</title>
-  <!-- Link in Bio v1.4.1 — Desktop-friendly, WhatsApp card removed (2026-11-14) -->
+  <!-- Link in Bio v1.5.0 — Firebase backend (ilovewafie): Subscribe + Request forms, Admin Inbox (2026-12-09) -->
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts matching the exact reference aesthetic -->
@@ -545,6 +545,101 @@
         </div>
       </section>
 
+      <!-- CONNECT — Subscribe + Send a Request (v1.5.0, Firebase) -->
+      <section class="bg-white px-7 sm:px-9 pt-2 pb-6 space-y-4">
+
+        <!-- Subscribe Card -->
+        <article class="wafie-feature-card p-5">
+          <div class="flex items-center justify-between mb-1.5">
+            <h2 class="font-keypad text-[#221d1a] font-semibold text-[18px] flex items-center gap-2">
+              <span class="text-[#EC1D24]">✦</span> Subscribe
+            </h2>
+            <span class="text-[12px] font-handwritten bg-[#FCE8E8] text-[#C8102E] px-2.5 py-0.5 rounded-full border border-[#EC1D24]/30">Updates</span>
+          </div>
+          <p class="font-handwritten text-[#221d1a] text-[16.5px] mb-3">
+            Get Wafie&rsquo;s latest drops, projects and music &mdash; straight to your inbox.
+          </p>
+          <form id="bioSubscribeForm" class="space-y-2" novalidate>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                id="bioSubscribeEmail"
+                name="email"
+                type="email"
+                placeholder="Your email address"
+                maxlength="120"
+                autocomplete="email"
+                class="font-handwritten text-[15.5px] bg-[#FCE8E8] border border-[#221d1a]/30 rounded-lg px-3 py-1.5 flex-1 focus:outline-none focus:border-[#EC1D24]"
+                required
+              />
+              <button
+                id="bioSubscribeBtn"
+                type="submit"
+                class="action-btn px-4 py-1.5 rounded-lg font-handwritten text-[15.5px] flex-shrink-0"
+              >
+                Subscribe
+              </button>
+            </div>
+            <p id="bioSubscribeMsg" class="font-handwritten text-[14.5px] text-[#6B7280] min-h-[20px]" role="status"></p>
+          </form>
+        </article>
+
+        <!-- Send a Request Card -->
+        <article class="wafie-feature-card p-5">
+          <div class="flex items-center justify-between mb-1.5">
+            <h2 class="font-keypad text-[#221d1a] font-semibold text-[18px] flex items-center gap-2">
+              <span class="text-[#EC1D24]">✦</span> Send a Request
+            </h2>
+            <span class="text-[12px] font-handwritten bg-[#FCE8E8] text-[#C8102E] px-2.5 py-0.5 rounded-full border border-[#EC1D24]/30">Collab / Project</span>
+          </div>
+          <p class="font-handwritten text-[#221d1a] text-[16.5px] mb-3">
+            Want a motion graphic, a website, or a collab? Send a request &mdash; Wafie replies from the admin inbox.
+          </p>
+          <form id="bioRequestForm" class="space-y-2" novalidate>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                id="bioRequestName"
+                name="name"
+                type="text"
+                placeholder="Your name"
+                maxlength="80"
+                autocomplete="name"
+                class="font-handwritten text-[15.5px] bg-[#FCE8E8] border border-[#221d1a]/30 rounded-lg px-3 py-1.5 sm:w-1/3 focus:outline-none focus:border-[#EC1D24]"
+                required
+              />
+              <input
+                id="bioRequestEmail"
+                name="email"
+                type="email"
+                placeholder="Your email address"
+                maxlength="120"
+                autocomplete="email"
+                class="font-handwritten text-[15.5px] bg-[#FCE8E8] border border-[#221d1a]/30 rounded-lg px-3 py-1.5 flex-1 focus:outline-none focus:border-[#EC1D24]"
+                required
+              />
+            </div>
+            <textarea
+              id="bioRequestMessage"
+              name="message"
+              placeholder="Tell Wafie about your project or idea..."
+              maxlength="1500"
+              rows="3"
+              class="font-handwritten text-[15.5px] bg-[#FCE8E8] border border-[#221d1a]/30 rounded-lg px-3 py-1.5 w-full focus:outline-none focus:border-[#EC1D24] resize-y"
+              required
+            ></textarea>
+            <div class="flex items-center justify-between gap-2">
+              <p id="bioRequestMsg" class="font-handwritten text-[14.5px] text-[#6B7280] min-h-[20px] flex-1" role="status"></p>
+              <button
+                id="bioRequestBtn"
+                type="submit"
+                class="action-btn px-4 py-1.5 rounded-lg font-handwritten text-[15.5px] flex-shrink-0"
+              >
+                Send Request
+              </button>
+            </div>
+          </form>
+        </article>
+      </section>
+
       <!-- BOTTOM PINK STRIP (Interactive Admin Trigger) -->
       <button 
         id="adminStripBtn"
@@ -646,7 +741,7 @@
         <button type="button" id="pinBackspaceBtn" class="keypad-btn" aria-label="Delete last digit">&#9003;</button>
       </div>
 
-      <p class="font-handwritten text-[#9AA3B2] text-[14.5px] mt-5">MARVEL &bull; WAFIE+ &bull; v1.4.1</p>
+      <p class="font-handwritten text-[#9AA3B2] text-[14.5px] mt-5">MARVEL &bull; WAFIE+ &bull; v1.5.0</p>
 
     </div>
   </div>
@@ -1065,6 +1160,64 @@
           </div>
         </article>
 
+        <!-- 7. Admin Inbox (v1.5.0, Firebase — same backend as the portfolio) -->
+        <article class="wafie-feature-card p-5 lg:col-span-2" id="bioAdminInboxCard">
+          <div class="flex items-center justify-between mb-1.5">
+            <h2 class="font-keypad text-[#221d1a] font-semibold text-[18px] flex items-center gap-2">
+              <span class="text-[#EC1D24]">✦</span> Admin Inbox
+            </h2>
+            <span class="text-[12px] font-handwritten bg-[#FCE8E8] text-[#C8102E] px-2.5 py-0.5 rounded-full border border-[#EC1D24]/30">Firebase</span>
+          </div>
+          <p class="font-handwritten text-[#221d1a] text-[16.5px] mb-3">
+            Requests and subscribers from this page land here. Sign in with the admin account to read them.
+          </p>
+
+          <!-- Admin sign-in gate -->
+          <form id="bioAdminLoginForm" class="space-y-2 pt-2 border-t border-[#221d1a]/10" novalidate>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                id="bioAdminEmail"
+                name="email"
+                type="email"
+                value="portfolio-admin@wafie.app"
+                autocomplete="username"
+                class="font-handwritten text-[15.5px] bg-[#FCE8E8] border border-[#221d1a]/30 rounded-lg px-3 py-1.5 flex-1 focus:outline-none focus:border-[#EC1D24]"
+                required
+              />
+              <input
+                id="bioAdminPassword"
+                name="password"
+                type="password"
+                placeholder="Password"
+                autocomplete="current-password"
+                class="font-handwritten text-[15.5px] bg-[#FCE8E8] border border-[#221d1a]/30 rounded-lg px-3 py-1.5 flex-1 focus:outline-none focus:border-[#EC1D24]"
+                required
+              />
+              <button
+                id="bioAdminUnlockBtn"
+                type="submit"
+                class="action-btn px-4 py-1.5 rounded-lg font-handwritten text-[15.5px] flex-shrink-0"
+              >
+                Sign in
+              </button>
+            </div>
+            <p id="bioAdminLoginError" class="hidden font-handwritten text-[14.5px] text-[#C8102E]" role="alert"></p>
+          </form>
+
+          <!-- Admin dashboard (hidden until signed in) -->
+          <div id="bioAdminDash" class="hidden pt-2">
+            <div class="flex items-center justify-between gap-2 border-t border-[#221d1a]/10 pt-3">
+              <div class="flex items-center gap-1">
+                <button id="bioTabRequests" type="button" class="font-handwritten text-[15.5px] px-3 py-1 rounded-lg bg-[#221d1a] text-[#FDECEC]">Requests <span id="bioCountRequests" class="text-[13px] opacity-80">0</span></button>
+                <button id="bioTabSubscribers" type="button" class="font-handwritten text-[15.5px] px-3 py-1 rounded-lg bg-[#FDECEC] text-[#221d1a] border border-[#221d1a]/20">Subscribers <span id="bioCountSubscribers" class="text-[13px] opacity-80">0</span></button>
+              </div>
+              <button id="bioAdminLockBtn" type="button" class="action-btn px-3 py-1 rounded-lg font-handwritten text-[14.5px]">Lock</button>
+            </div>
+            <p id="bioAdminStatus" class="font-handwritten text-[14px] text-[#6B7280] mt-2" role="status">Loading&hellip;</p>
+            <div id="bioAdminList" class="mt-2 space-y-2 max-h-[320px] overflow-y-auto pr-1 font-handwritten text-[15px]"></div>
+          </div>
+        </article>
+
         <!-- Closing Signature Block -->
         <div class="pt-4 pb-1 text-center font-handwritten space-y-1 lg:col-span-2">
           <p class="text-[#221d1a] text-[17.5px]">
@@ -1092,6 +1245,158 @@
     </main>
 
   </div>
+
+  <!-- =========================================================
+       SEPARATE FIREBASE FIRESTORE MODULE (ISOLATED FROM UI)
+       ========================================================= -->
+  <script>
+  // Firebase backend config (project: ilovewafie) - added so Subscribe / Project Request save to Firestore and appear in the Admin panel. Design/content unchanged.
+  window.__firebase_config = "{\"apiKey\": \"AIzaSyBMXbYNrjcnbhK6C0vUYRh2nRMnXsaahBo\", \"authDomain\": \"ilovewafie.firebaseapp.com\", \"databaseURL\": \"https://ilovewafie-default-rtdb.firebaseio.com\", \"projectId\": \"ilovewafie\", \"storageBucket\": \"ilovewafie.firebasestorage.app\", \"messagingSenderId\": \"899930025855\", \"appId\": \"1:899930025855:web:fdc0752661c2e9b544f44a\", \"measurementId\": \"G-8BHYJKPCSE\"}";
+</script>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      getDocsFromServer,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'wafie-portfolio-2026';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let ready = false;
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+        const config = JSON.parse(__firebase_config);
+        const app = initializeApp(config);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+        ready = Boolean(currentUser && db);
+      } catch (err) {
+        ready = false;
+      }
+    }
+
+    window.WafieBackend = {
+      isReady: () => ready && Boolean(currentUser && db),
+
+      addInquiry: async (payload) => {
+        if (!ready || !currentUser || !db) throw new Error('Not ready');
+        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'inquiries');
+        await addDoc(colRef, { ...payload, source: 'link-in-bio', uid: currentUser.uid, createdAt: serverTimestamp() });
+      },
+
+      addSubscriber: async (payload) => {
+        if (!ready || !currentUser || !db) throw new Error('Not ready');
+        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'subscribers');
+        await addDoc(colRef, { ...payload, source: 'link-in-bio', uid: currentUser.uid, createdAt: serverTimestamp() });
+      },
+
+      // v1.5.0: reply drafts + admin notes (same Firestore path, same rules)
+      addDraft: async (payload) => {
+        if (!ready || !currentUser || !db) throw new Error('Not ready');
+        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'drafts');
+        await addDoc(colRef, { ...payload, source: 'link-in-bio', uid: currentUser.uid, createdAt: serverTimestamp() });
+      },
+
+      addNote: async (payload) => {
+        if (!ready || !currentUser || !db) throw new Error('Not ready');
+        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'notes');
+        await addDoc(colRef, { ...payload, source: 'link-in-bio', uid: currentUser.uid, createdAt: serverTimestamp() });
+      },
+
+      // v1.5.2: admin sign-in (email+password) — the ONLY way to read/update/delete.
+      // The old embedded panel password is gone; Firestore rules admit only this UID.
+      signInAdmin: async (email, password) => {
+        if (!ready || !db) throw new Error('Not ready');
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        currentUser = cred.user;
+        ready = Boolean(currentUser && db);
+        return cred.user;
+      },
+
+      signOutAdmin: async () => {
+        try { await signOut(auth); } catch (_) {}
+        try {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+          ready = Boolean(currentUser && db);
+        } catch (_) { currentUser = null; ready = false; }
+      },
+
+      updateInquiryFields: async (id, fields) => {
+        if (!ready || !currentUser || !db) return;
+        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'inquiries', id);
+        await updateDoc(docRef, fields);
+      },
+
+      // v1.5.0: force a read straight from the server, bypassing the local cache
+      fetchAdminFromServer: async () => {
+        if (!ready || !currentUser || !db) throw new Error('Not ready');
+        const out = {};
+        for (const col of ['inquiries', 'subscribers', 'drafts', 'notes']) {
+          const snap = await getDocsFromServer(collection(db, 'artifacts', appId, 'public', 'data', col));
+          out[col] = snap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        }
+        return out;
+      },
+
+      subscribeAdmin: (onInquiries, onSubscribers, onDrafts, onNotes, onError) => {
+        if (!ready || !currentUser || !db) return () => {};
+        const sortList = (snap) => snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        const handleErr = (err) => { if (typeof onError === 'function') onError(err); };
+        const refs = {
+          inquiries: collection(db, 'artifacts', appId, 'public', 'data', 'inquiries'),
+          subscribers: collection(db, 'artifacts', appId, 'public', 'data', 'subscribers'),
+          drafts: collection(db, 'artifacts', appId, 'public', 'data', 'drafts'),
+          notes: collection(db, 'artifacts', appId, 'public', 'data', 'notes'),
+        };
+        const unsubs = [];
+        unsubs.push(onSnapshot(refs.inquiries, (snap) => onInquiries(sortList(snap)), handleErr));
+        unsubs.push(onSnapshot(refs.subscribers, (snap) => onSubscribers(sortList(snap)), handleErr));
+        if (typeof onDrafts === 'function') unsubs.push(onSnapshot(refs.drafts, (snap) => onDrafts(sortList(snap)), handleErr));
+        if (typeof onNotes === 'function') unsubs.push(onSnapshot(refs.notes, (snap) => onNotes(sortList(snap)), handleErr));
+
+        return () => { unsubs.forEach((u) => { try { u(); } catch (_) {} }); };
+      },
+
+      updateInquiryStatus: async (id, status) => {
+        if (!ready || !currentUser || !db) return;
+        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'inquiries', id);
+        await updateDoc(docRef, { status });
+      },
+
+      deleteRecord: async (colName, id) => {
+        if (!ready || !currentUser || !db) return;
+        const docRef = doc(db, 'artifacts', appId, 'public', 'data', colName, id);
+        await deleteDoc(docRef);
+      },
+    };
+
+    initFirebase();
+  </script>
 
   <script>
     (function () {
@@ -1408,6 +1713,413 @@
 
         document.body.removeChild(tempInput);
       });
+
+      // ============================================================
+      // v1.5.0 — Firebase forms + Admin Inbox (same backend as the
+      // portfolio: project ilovewafie, Firestore path
+      // artifacts/wafie-portfolio-2026/public/data/{subscribers,inquiries}).
+      // Docs created here carry source: 'link-in-bio'.
+      // ============================================================
+      function bioGetBackend() {
+        try { return window.WafieBackend || null; } catch (_) { return null; }
+      }
+
+      function bioSanitize(str, maxLen) {
+        if (typeof str !== 'string') return '';
+        return str.replace(/<[^>]*>?/gm, '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, maxLen || 1000);
+      }
+
+      function bioIsValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+      }
+
+      function bioSetMsg(el, text, isError) {
+        if (!el) return;
+        el.textContent = text || '';
+        el.style.color = !text ? '#6B7280' : (isError ? '#C8102E' : '#1E7A34');
+      }
+
+      function bioFmtDate(item) {
+        var d = null;
+        try {
+          if (item.createdAt && typeof item.createdAt.toDate === 'function') d = item.createdAt.toDate();
+        } catch (_) {}
+        if (!d && item.createdAtMs) d = new Date(item.createdAtMs);
+        if (!d) return '';
+        try { return d.toLocaleString(); } catch (_) { return ''; }
+      }
+
+      // ---- Subscribe form ----
+      var bioSubscribeForm = document.getElementById('bioSubscribeForm');
+      var bioSubscribeEmail = document.getElementById('bioSubscribeEmail');
+      var bioSubscribeBtn = document.getElementById('bioSubscribeBtn');
+      var bioSubscribeMsg = document.getElementById('bioSubscribeMsg');
+      if (bioSubscribeForm) bioSubscribeForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var email = bioSanitize(bioSubscribeEmail.value, 120).toLowerCase();
+        if (!bioIsValidEmail(email)) { bioSetMsg(bioSubscribeMsg, 'Please enter a valid email address.', true); return; }
+        var backend = bioGetBackend();
+        if (!backend || !backend.isReady || !backend.isReady()) {
+          bioSetMsg(bioSubscribeMsg, 'Still connecting… please try again in a moment.', true);
+          return;
+        }
+        bioSubscribeBtn.disabled = true;
+        bioSubscribeBtn.textContent = 'Subscribing…';
+        bioSetMsg(bioSubscribeMsg, '', false);
+        try {
+          await backend.addSubscriber({ email: email, createdAtMs: Date.now() });
+          bioSubscribeForm.reset();
+          bioSetMsg(bioSubscribeMsg, 'Subscribed! You will get Wafie’s updates.', false);
+        } catch (err) {
+          bioSetMsg(bioSubscribeMsg, 'Could not subscribe right now. Please try again.', true);
+        } finally {
+          bioSubscribeBtn.disabled = false;
+          bioSubscribeBtn.textContent = 'Subscribe';
+        }
+      });
+
+      // ---- Send a Request form ----
+      var bioRequestForm = document.getElementById('bioRequestForm');
+      var bioRequestName = document.getElementById('bioRequestName');
+      var bioRequestEmail = document.getElementById('bioRequestEmail');
+      var bioRequestMessage = document.getElementById('bioRequestMessage');
+      var bioRequestBtn = document.getElementById('bioRequestBtn');
+      var bioRequestMsg = document.getElementById('bioRequestMsg');
+      if (bioRequestForm) bioRequestForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var name = bioSanitize(bioRequestName.value, 80);
+        var email = bioSanitize(bioRequestEmail.value, 120).toLowerCase();
+        var message = bioSanitize(bioRequestMessage.value, 1500);
+        if (name.length < 2) { bioSetMsg(bioRequestMsg, 'Please enter your name.', true); return; }
+        if (!bioIsValidEmail(email)) { bioSetMsg(bioRequestMsg, 'Please enter a valid email address.', true); return; }
+        if (message.length < 10) { bioSetMsg(bioRequestMsg, 'Please enter at least 10 characters.', true); return; }
+        var backend = bioGetBackend();
+        if (!backend || !backend.isReady || !backend.isReady()) {
+          bioSetMsg(bioRequestMsg, 'Still connecting… please try again in a moment.', true);
+          return;
+        }
+        bioRequestBtn.disabled = true;
+        bioRequestBtn.textContent = 'Sending…';
+        bioSetMsg(bioRequestMsg, '', false);
+        try {
+          await backend.addInquiry({ name: name, email: email, projectType: 'Link in Bio', message: message, status: 'new', createdAtMs: Date.now() });
+          bioRequestForm.reset();
+          bioSetMsg(bioRequestMsg, 'Request sent! Wafie will reply soon.', false);
+        } catch (err) {
+          bioSetMsg(bioRequestMsg, 'Could not send right now. Please try again.', true);
+        } finally {
+          bioRequestBtn.disabled = false;
+          bioRequestBtn.textContent = 'Send Request';
+        }
+      });
+
+      // ---- Admin Inbox (Firebase Auth, same pattern as the portfolio) ----
+      var bioAdminLoginForm = document.getElementById('bioAdminLoginForm');
+      var bioAdminEmail = document.getElementById('bioAdminEmail');
+      var bioAdminPassword = document.getElementById('bioAdminPassword');
+      var bioAdminUnlockBtn = document.getElementById('bioAdminUnlockBtn');
+      var bioAdminLoginError = document.getElementById('bioAdminLoginError');
+      var bioAdminDash = document.getElementById('bioAdminDash');
+      var bioTabRequests = document.getElementById('bioTabRequests');
+      var bioTabSubscribers = document.getElementById('bioTabSubscribers');
+      var bioCountRequests = document.getElementById('bioCountRequests');
+      var bioCountSubscribers = document.getElementById('bioCountSubscribers');
+      var bioAdminStatus = document.getElementById('bioAdminStatus');
+      var bioAdminList = document.getElementById('bioAdminList');
+      var bioAdminLockBtn = document.getElementById('bioAdminLockBtn');
+
+      var bioAdminUnlocked = false;
+      var bioAdminTab = 'requests';
+      var bioInquiries = [];
+      var bioSubscribers = [];
+      var bioUnsubLive = null;
+      var bioLockoutTimer = null;
+      var BIO_LOCKOUT_KEY = 'wafie_bio_admin_lockout';
+
+      function bioGetLockout() {
+        try {
+          var raw = sessionStorage.getItem(BIO_LOCKOUT_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (_) {}
+        return { attempts: 0, lockedUntil: 0 };
+      }
+
+      function bioSetLockout(obj) {
+        try { sessionStorage.setItem(BIO_LOCKOUT_KEY, JSON.stringify(obj)); } catch (_) {}
+      }
+
+      function bioShowLoginError(msg) {
+        if (!bioAdminLoginError) return;
+        bioAdminLoginError.textContent = msg;
+        bioAdminLoginError.classList.remove('hidden');
+      }
+
+      function bioClearLoginError() {
+        if (!bioAdminLoginError) return;
+        bioAdminLoginError.textContent = '';
+        bioAdminLoginError.classList.add('hidden');
+      }
+
+      function bioUpdateLockoutUI() {
+        if (bioLockoutTimer) { clearInterval(bioLockoutTimer); bioLockoutTimer = null; }
+        function tick() {
+          var st = bioGetLockout();
+          var rem = st.lockedUntil - Date.now();
+          if (rem > 0) {
+            var sec = Math.ceil(rem / 1000);
+            if (bioAdminEmail) bioAdminEmail.disabled = true;
+            if (bioAdminPassword) bioAdminPassword.disabled = true;
+            if (bioAdminUnlockBtn) { bioAdminUnlockBtn.disabled = true; bioAdminUnlockBtn.textContent = 'Locked (' + sec + 's)'; }
+            bioShowLoginError('Too many failed attempts. Try again in ' + sec + 's.');
+            return true;
+          }
+          if (st.lockedUntil > 0) { bioSetLockout({ attempts: 0, lockedUntil: 0 }); bioClearLoginError(); }
+          if (bioAdminEmail) bioAdminEmail.disabled = false;
+          if (bioAdminPassword) bioAdminPassword.disabled = false;
+          if (bioAdminUnlockBtn) { bioAdminUnlockBtn.disabled = false; bioAdminUnlockBtn.textContent = 'Sign in'; }
+          return false;
+        }
+        if (tick()) bioLockoutTimer = setInterval(tick, 1000);
+      }
+
+      function bioRenderAdminList() {
+        if (!bioAdminList) return;
+        bioAdminList.textContent = '';
+        if (bioCountRequests) bioCountRequests.textContent = String(bioInquiries.length);
+        if (bioCountSubscribers) bioCountSubscribers.textContent = String(bioSubscribers.length);
+        if (bioAdminTab === 'requests') {
+          var sorted = bioInquiries.slice().sort(function (a, b) {
+            var an = a.status === 'new' ? 0 : 1, bn = b.status === 'new' ? 0 : 1;
+            if (an !== bn) return an - bn;
+            return (b.createdAtMs || 0) - (a.createdAtMs || 0);
+          });
+          if (!sorted.length) {
+            var empty = document.createElement('div');
+            empty.className = 'p-3 rounded-lg bg-[#FDECEC]/70 border border-[#221d1a]/15 text-[#6B7280]';
+            empty.textContent = 'No requests yet.';
+            bioAdminList.appendChild(empty);
+            return;
+          }
+          sorted.forEach(function (item) {
+            var card = document.createElement('div');
+            card.className = 'p-3 rounded-lg bg-white/80 border border-[#221d1a]/15 space-y-1';
+            var head = document.createElement('div');
+            head.className = 'flex items-center justify-between gap-2';
+            var title = document.createElement('div');
+            var nameSpan = document.createElement('span');
+            nameSpan.className = 'font-bold text-[#221d1a]';
+            nameSpan.textContent = item.name || 'Anonymous';
+            title.appendChild(nameSpan);
+            if (item.status === 'new') {
+              var pill = document.createElement('span');
+              pill.className = 'ml-2 text-[11px] font-bold bg-[#EC1D24] text-white px-2 py-0.5 rounded-full';
+              pill.textContent = 'New';
+              title.appendChild(pill);
+            }
+            if (item.source === 'link-in-bio') {
+              var bioPill = document.createElement('span');
+              bioPill.className = 'ml-2 text-[11px] font-bold bg-[#221d1a] text-[#FDECEC] px-2 py-0.5 rounded-full';
+              bioPill.textContent = 'Bio';
+              title.appendChild(bioPill);
+            }
+            head.appendChild(title);
+            var dateSpan = document.createElement('span');
+            dateSpan.className = 'text-[12px] text-[#8B94A3] flex-shrink-0';
+            dateSpan.textContent = bioFmtDate(item);
+            head.appendChild(dateSpan);
+            card.appendChild(head);
+            var emailDiv = document.createElement('div');
+            emailDiv.className = 'text-[13.5px] text-[#6B7280]';
+            emailDiv.textContent = item.email || '';
+            card.appendChild(emailDiv);
+            if (item.message) {
+              var msgDiv = document.createElement('div');
+              msgDiv.className = 'text-[#221d1a] whitespace-pre-wrap break-words';
+              msgDiv.textContent = item.message;
+              card.appendChild(msgDiv);
+            }
+            var actions = document.createElement('div');
+            actions.className = 'flex gap-2 pt-1';
+            if (item.status === 'new') {
+              var readBtn = document.createElement('button');
+              readBtn.type = 'button';
+              readBtn.className = 'action-btn px-3 py-1 rounded-lg text-[14px]';
+              readBtn.textContent = 'Mark read';
+              readBtn.addEventListener('click', function () {
+                var backend = bioGetBackend();
+                if (backend && backend.updateInquiryFields) backend.updateInquiryFields(item.id, { status: 'read' }).catch(function () {});
+              });
+              actions.appendChild(readBtn);
+            }
+            var delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'action-btn px-3 py-1 rounded-lg text-[14px]';
+            delBtn.textContent = 'Delete';
+            delBtn.addEventListener('click', function () {
+              if (!window.confirm('Delete this request?')) return;
+              var backend = bioGetBackend();
+              if (backend && backend.deleteRecord) backend.deleteRecord('inquiries', item.id).catch(function () {});
+            });
+            actions.appendChild(delBtn);
+            card.appendChild(actions);
+            bioAdminList.appendChild(card);
+          });
+        } else {
+          var subs = bioSubscribers.slice().sort(function (a, b) { return (b.createdAtMs || 0) - (a.createdAtMs || 0); });
+          if (!subs.length) {
+            var empty2 = document.createElement('div');
+            empty2.className = 'p-3 rounded-lg bg-[#FDECEC]/70 border border-[#221d1a]/15 text-[#6B7280]';
+            empty2.textContent = 'No subscribers yet.';
+            bioAdminList.appendChild(empty2);
+            return;
+          }
+          subs.forEach(function (item) {
+            var row = document.createElement('div');
+            row.className = 'p-2.5 rounded-lg bg-white/80 border border-[#221d1a]/15 flex items-center justify-between gap-2';
+            var left = document.createElement('div');
+            left.className = 'min-w-0';
+            var em = document.createElement('div');
+            em.className = 'font-bold text-[#221d1a] truncate';
+            em.textContent = item.email || '';
+            left.appendChild(em);
+            if (item.source === 'link-in-bio') {
+              var bioTag = document.createElement('span');
+              bioTag.className = 'ml-1 text-[11px] font-bold bg-[#221d1a] text-[#FDECEC] px-2 py-0.5 rounded-full';
+              bioTag.textContent = 'Bio';
+              em.appendChild(bioTag);
+            }
+            var dt = document.createElement('div');
+            dt.className = 'text-[12px] text-[#8B94A3]';
+            dt.textContent = bioFmtDate(item);
+            left.appendChild(dt);
+            row.appendChild(left);
+            var dBtn = document.createElement('button');
+            dBtn.type = 'button';
+            dBtn.className = 'action-btn px-3 py-1 rounded-lg text-[14px] flex-shrink-0';
+            dBtn.textContent = 'Delete';
+            dBtn.addEventListener('click', function () {
+              if (!window.confirm('Delete this subscriber?')) return;
+              var backend = bioGetBackend();
+              if (backend && backend.deleteRecord) backend.deleteRecord('subscribers', item.id).catch(function () {});
+            });
+            row.appendChild(dBtn);
+            bioAdminList.appendChild(row);
+          });
+        }
+      }
+
+      function bioSetTab(tab) {
+        bioAdminTab = tab;
+        if (bioTabRequests) {
+          bioTabRequests.className = tab === 'requests'
+            ? 'font-handwritten text-[15.5px] px-3 py-1 rounded-lg bg-[#221d1a] text-[#FDECEC]'
+            : 'font-handwritten text-[15.5px] px-3 py-1 rounded-lg bg-[#FDECEC] text-[#221d1a] border border-[#221d1a]/20';
+        }
+        if (bioTabSubscribers) {
+          bioTabSubscribers.className = tab === 'subscribers'
+            ? 'font-handwritten text-[15.5px] px-3 py-1 rounded-lg bg-[#221d1a] text-[#FDECEC]'
+            : 'font-handwritten text-[15.5px] px-3 py-1 rounded-lg bg-[#FDECEC] text-[#221d1a] border border-[#221d1a]/20';
+        }
+        bioRenderAdminList();
+      }
+
+      function bioUnlockAdmin() {
+        bioAdminUnlocked = true;
+        if (bioAdminLoginForm) bioAdminLoginForm.classList.add('hidden');
+        if (bioAdminDash) bioAdminDash.classList.remove('hidden');
+        if (bioAdminStatus) bioAdminStatus.textContent = 'Loading…';
+        bioSetTab('requests');
+        var backend = bioGetBackend();
+        if (backend && backend.fetchAdminFromServer) {
+          backend.fetchAdminFromServer().then(function (data) {
+            bioInquiries = data.inquiries || [];
+            bioSubscribers = data.subscribers || [];
+            if (bioAdminStatus) bioAdminStatus.textContent = 'Live from Firebase — ' + bioInquiries.length + ' request(s), ' + bioSubscribers.length + ' subscriber(s).';
+            bioRenderAdminList();
+          }).catch(function () {
+            if (bioAdminStatus) bioAdminStatus.textContent = 'Could not load from server. Trying live updates…';
+          });
+        }
+        if (backend && backend.subscribeAdmin) {
+          if (typeof bioUnsubLive === 'function') { try { bioUnsubLive(); } catch (_) {} }
+          bioUnsubLive = backend.subscribeAdmin(function (inqs) {
+            bioInquiries = inqs || [];
+            if (bioAdminStatus) bioAdminStatus.textContent = 'Live from Firebase — ' + bioInquiries.length + ' request(s), ' + bioSubscribers.length + ' subscriber(s).';
+            bioRenderAdminList();
+          }, function (subs) {
+            bioSubscribers = subs || [];
+            if (bioAdminStatus) bioAdminStatus.textContent = 'Live from Firebase — ' + bioInquiries.length + ' request(s), ' + bioSubscribers.length + ' subscriber(s).';
+            bioRenderAdminList();
+          }, null, null, function () {
+            if (bioAdminStatus) bioAdminStatus.textContent = 'Connection lost — reconnecting…';
+          });
+        }
+      }
+
+      function bioLockAdmin() {
+        var wasUnlocked = bioAdminUnlocked;
+        bioAdminUnlocked = false;
+        if (typeof bioUnsubLive === 'function') { try { bioUnsubLive(); } catch (_) {} bioUnsubLive = null; }
+        if (wasUnlocked) {
+          var backend = bioGetBackend();
+          if (backend && backend.signOutAdmin) backend.signOutAdmin();
+        }
+        bioInquiries = [];
+        bioSubscribers = [];
+        bioAdminTab = 'requests';
+        if (bioAdminList) bioAdminList.textContent = '';
+        if (bioAdminPassword) bioAdminPassword.value = '';
+        if (bioAdminDash) bioAdminDash.classList.add('hidden');
+        if (bioAdminLoginForm) bioAdminLoginForm.classList.remove('hidden');
+        bioUpdateLockoutUI();
+      }
+
+      if (bioTabRequests) bioTabRequests.addEventListener('click', function () { bioSetTab('requests'); });
+      if (bioTabSubscribers) bioTabSubscribers.addEventListener('click', function () { bioSetTab('subscribers'); });
+      if (bioAdminLockBtn) bioAdminLockBtn.addEventListener('click', bioLockAdmin);
+
+      if (bioAdminLoginForm) bioAdminLoginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var st = bioGetLockout();
+        if (st.lockedUntil > Date.now()) { bioUpdateLockoutUI(); return; }
+        var email = (bioAdminEmail.value || '').trim();
+        var entered = bioAdminPassword.value;
+        bioAdminPassword.value = '';
+        var backend = bioGetBackend();
+        if (!backend || !backend.isReady || !backend.isReady() || !backend.signInAdmin) {
+          bioShowLoginError('Backend not ready yet. Please try again in a moment.');
+          return;
+        }
+        bioAdminUnlockBtn.disabled = true;
+        bioAdminUnlockBtn.textContent = 'Signing in…';
+        backend.signInAdmin(email, entered).then(function () {
+          bioAdminUnlockBtn.disabled = false;
+          bioAdminUnlockBtn.textContent = 'Sign in';
+          bioSetLockout({ attempts: 0, lockedUntil: 0 });
+          bioClearLoginError();
+          bioUnlockAdmin();
+        }).catch(function (err) {
+          bioAdminUnlockBtn.disabled = false;
+          bioAdminUnlockBtn.textContent = 'Sign in';
+          var code = (err && err.code) || '';
+          if (code === 'auth/too-many-requests') {
+            bioSetLockout({ attempts: 5, lockedUntil: Date.now() + 60000 });
+            bioUpdateLockoutUI();
+            return;
+          }
+          var nextAttempts = (st.attempts || 0) + 1;
+          if (nextAttempts >= 5) {
+            bioSetLockout({ attempts: nextAttempts, lockedUntil: Date.now() + 60000 });
+            bioUpdateLockoutUI();
+          } else {
+            bioSetLockout({ attempts: nextAttempts, lockedUntil: 0 });
+            var left = 5 - nextAttempts;
+            bioShowLoginError('Incorrect email or password. ' + left + ' attempt' + (left === 1 ? '' : 's') + ' left.');
+          }
+        });
+      });
+
+      bioUpdateLockoutUI();
     })();
   </script>
 </body>
